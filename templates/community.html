@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Communauté · Helios{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="container">
+  <span class="eyebrow">Réseau Helios</span>
+  <h1>Des rayons qui se rencontrent</h1>
+  <p>Chaque semaine nous nous retrouvons pour prier, apprendre et servir. Choisis l'événement qui correspond à ton rythme.</p>
+  </div>
+</section>
+
+<section class="community-updates">
+  <div class="container updates-grid">
+    {% for update in updates %}
+    <article class="update-card">
+      <span class="update-date">{{ update.date }}</span>
+      <h3>{{ update.title }}</h3>
+      <p>{{ update.description }}</p>
+      <a class="btn secondary" href="#">Je participe</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="community-callout">
+  <div class="container callout-content">
+    <div>
+      <h2>Intègre un cercle Helios</h2>
+      <p>Rejoins un petit groupe pour avancer ensemble : lectures partagées, prières hebdomadaires ou actions solidaires.</p>
+      <ul class="circle-list">
+        {% for circle in circles %}
+        <li><strong>{{ circle.name }}</strong> · {{ circle.focus }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <a class="btn primary" href="{{ url_for('meditation_page') }}">Déposer une intention</a>
+  </div>
+</section>
+{% endblock %}

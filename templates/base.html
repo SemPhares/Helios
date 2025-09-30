@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Helios{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+  <a href="{{ url_for('landing_page') }}" class="brand">Helios</a>
+        <nav class="nav-links">
+          <a href="{{ url_for('landing_page') }}">Accueil</a>
+          <a href="{{ url_for('meditation_page') }}">Méditation</a>
+          <a href="{{ url_for('resources_page') }}">Ressources</a>
+          <a href="{{ url_for('community_page') }}">Communauté</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-content">
+  <p>&copy; {{ 2025 }} Helios · Un espace rayonnant pour étudier et prier.</p>
+        <div class="footer-links">
+          <a href="#">Contact</a>
+          <a href="#">Mentions légales</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

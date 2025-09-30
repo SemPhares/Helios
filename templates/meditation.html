@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Méditation · Helios{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="container">
+  <span class="eyebrow">Espace de recueillement</span>
+  <h1>Habiter la Parole pas à pas</h1>
+  <p>Prends un instant pour respirer, lire le passage du jour et déposer ce que tu reçois. Copie ce qui t'inspire ensuite dans ton carnet ou partage-le avec ta fraternité Helios.</p>
+  </div>
+</section>
+
+<section class="meditation-prompts">
+  <div class="container prompts-grid">
+    {% for prompt in prompts %}
+    <div class="prompt-card">
+      <h3>Invitation {{ loop.index }}</h3>
+      <p>{{ prompt }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="meditation-form">
+  <div class="container form-wrapper">
+    <form action="{{ url_for('submit_message') }}" method="post" class="message-form">
+      <label for="message">Écris ta prière ou ton intuition</label>
+      <textarea id="message" name="message" rows="8" placeholder="Laisse ton cœur s'exprimer en toute simplicité...">{{ message }}</textarea>
+      <div class="form-actions">
+        <button class="btn primary" type="submit">Saisir ce rayon</button>
+        <a class="btn tertiary" href="{{ url_for('meditation_page') }}">Effacer</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

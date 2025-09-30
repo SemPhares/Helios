@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Ressources · Helios{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="container">
+  <span class="eyebrow">Bibliothèque Helios</span>
+  <h1>Des ressources pour nourrir ta foi</h1>
+  <p>Nous sélectionnons des contenus lumineux, fiables et variés. Lis, écoute, contemple, puis partage tes pépites avec la communauté.</p>
+  </div>
+</section>
+
+<section class="resource-section">
+  <div class="container">
+    <header class="section-head">
+      <h2>Livres imprimés</h2>
+      <p>Des lectures lentes pour accompagner tes saisons d'étude.</p>
+    </header>
+    <div class="resource-grid">
+      {% for book in resources.books %}
+      <article class="resource-card">
+        <h3>{{ book.title }}</h3>
+        <p class="meta">{{ book.author }}</p>
+        <p>{{ book.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="resource-section alt">
+  <div class="container">
+    <header class="section-head">
+      <h2>Vidéos & cours courts</h2>
+      <p>Pour plonger rapidement dans un thème ou un livre biblique.</p>
+    </header>
+    <div class="resource-grid">
+      {% for video in resources.videos %}
+      <article class="resource-card">
+        <h3>{{ video.title }}</h3>
+        <p>{{ video.description }}</p>
+        <a class="btn link" href="{{ video.url }}" target="_blank" rel="noopener">Visionner</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="resource-section">
+  <div class="container">
+    <header class="section-head">
+      <h2>Podcasts à écouter</h2>
+      <p>Des paroles à savourer en marchant ou en préparant le café.</p>
+    </header>
+    <div class="resource-grid">
+      {% for podcast in resources.podcasts %}
+      <article class="resource-card">
+        <h3>{{ podcast.title }}</h3>
+        <p>{{ podcast.description }}</p>
+        <a class="btn link" href="{{ podcast.url }}" target="_blank" rel="noopener">Écouter</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
