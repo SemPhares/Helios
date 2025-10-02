@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="chat-landing">
+    <div class="prompt-card">
+        <h1 class="prompt-title">{{ prompt }}</h1>
+        <p class="prompt-subtitle">
+            Helios rassemble pour vous les commentaires, plans, audios et partages de la communauté autour des Écritures.
+        </p>
+        <form class="prompt-form" action="{{ url_for('meditation') }}" method="get">
+            <div class="prompt-input">
+                <span class="icon icon-sparkle"></span>
+                <input type="text" name="query" placeholder="Écrire ici votre intention (ex: confiance, gratitude, repos)...">
+            </div>
+            <div class="prompt-actions">
+                <button type="submit" class="primary-button">Lancer la méditation</button>
+                <button type="button" class="secondary-button" data-randomize>Surprends-moi</button>
+            </div>
+        </form>
+        <div class="prompt-footnote">
+            Chaque session personnalise votre espace : ressources, suggestions, communautés et plans.
+        </div>
+    </div>
+
+    <div class="cards-showcase" data-cards-grid>
+        {% for card in cards %}
+        <article class="meditation-card">
+            <span class="card-tag">{{ card.tag }}</span>
+            <h2>{{ card.title }}</h2>
+            <p>{{ card.description }}</p>
+            <button type="button" class="ghost-button">Explorer cette piste</button>
+        </article>
+        {% endfor %}
+    </div>
+
+    <div class="chat-preview" data-chat-preview>
+        <div class="chat-messages">
+            {% for message in chat_scenes %}
+            <div class="chat-bubble chat-bubble--{{ message.avatar }}">
+                <div class="bubble-author">{{ message.author }}</div>
+                <div class="bubble-content">{{ message.content }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="chat-cta">
+            Une conversation se construit déjà pour vous accueillir.
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,28 +1,38 @@
 from pathlib import Path
+import sys
 
 import pytest
 
-import sys
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from app import create_app
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
-
-from app import app
-
-
-@pytest.fixture
-def client():
+@pytest.fixture()
+def app():
+    app = create_app()
     app.config.update({
-        "TESTING": True
+        "TESTING": True,
     })
-    with app.test_client() as client:
-        yield client
+    yield app
 
 
-def test_landing_page(client):
+@pytest.fixture()
+def client(app):
+    return app.test_client()
+
+
+def test_index_route_renders(client):
     response = client.get("/")
     assert response.status_code == 200
-    page = response.get_data(as_text=True)
-    assert "Helios éclaire vos temps de Parole" in page
+    body = response.get_data(as_text=True)
+    assert "Helios" in body
+    assert "Lancer la méditation" in body
+
+
+def test_meditation_route_renders(client):
+    response = client.get("/meditation")
+    assert response.status_code == 200
+    assert "Nouvelle inspiration" in response.get_data(as_text=True)

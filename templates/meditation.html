@@ -1,35 +1,86 @@
 {% extends "base.html" %}
-{% block title %}Méditation · Helios{% endblock %}
+
 {% block content %}
-<section class="page-header">
-  <div class="container">
-  <span class="eyebrow">Espace de recueillement</span>
-  <h1>Habiter la Parole pas à pas</h1>
-  <p>Prends un instant pour respirer, lire le passage du jour et déposer ce que tu reçois. Copie ce qui t'inspire ensuite dans ton carnet ou partage-le avec ta fraternité Helios.</p>
-  </div>
-</section>
+<section class="meditation-space">
+    <header class="meditation-header">
+        <div class="meditation-prompt">
+            <span class="icon icon-sparkle"></span>
+            <div>
+                <h1>{{ prompt }}</h1>
+                <p>Affinez votre intention, ajoutez des mots-clés ou laissez Helios guider l'exploration.</p>
+            </div>
+            <button class="secondary-button" type="button" data-randomize>Nouvelle inspiration</button>
+        </div>
+        <div class="meditation-actions">
+            <button class="ghost-button" type="button">Partager</button>
+            <button class="ghost-button" type="button">Inviter</button>
+            <button class="primary-button" type="button">Exporter</button>
+        </div>
+    </header>
 
-<section class="meditation-prompts">
-  <div class="container prompts-grid">
-    {% for prompt in prompts %}
-    <div class="prompt-card">
-      <h3>Invitation {{ loop.index }}</h3>
-      <p>{{ prompt }}</p>
+    <div class="workspace-grid">
+        <div class="editor-panel">
+            <div class="editor-toolbar" role="toolbar">
+                <button type="button" class="toolbar-btn" data-format="bold" aria-label="Gras"><span class="icon icon-bold"></span></button>
+                <button type="button" class="toolbar-btn" data-format="italic" aria-label="Italique"><span class="icon icon-italic"></span></button>
+                <button type="button" class="toolbar-btn" data-format="underline" aria-label="Souligné"><span class="icon icon-underline"></span></button>
+                <span class="toolbar-separator"></span>
+                <button type="button" class="toolbar-btn" data-format="insertUnorderedList" aria-label="Liste à puces"><span class="icon icon-list"></span></button>
+                <button type="button" class="toolbar-btn" data-format="insertOrderedList" aria-label="Liste numérotée"><span class="icon icon-list-ordered"></span></button>
+                <span class="toolbar-separator"></span>
+                <button type="button" class="toolbar-btn" data-format="formatBlock" data-format-arg="h2" aria-label="Titre H2"><span class="icon icon-heading"></span></button>
+                <button type="button" class="toolbar-btn" data-format="formatBlock" data-format-arg="blockquote" aria-label="Citation"><span class="icon icon-quote"></span></button>
+                <button type="button" class="toolbar-btn" data-format="removeFormat" aria-label="Effacer le formatage"><span class="icon icon-eraser"></span></button>
+            </div>
+            <div class="editor-canvas" contenteditable="true" spellcheck="true" data-editor data-placeholder="Commencez à écrire vos notes, prières, révélations...">
+            </div>
+        </div>
+
+        <div class="suggestions-panel">
+            <div class="panel-card">
+                <h3>Ressources proposées</h3>
+                <div class="cards-stack">
+                    {% for card in cards %}
+                    <article class="mini-card">
+                        <span class="card-tag">{{ card.tag }}</span>
+                        <h4>{{ card.title }}</h4>
+                        <p>{{ card.description }}</p>
+                        <div class="mini-actions">
+                            <button type="button" class="ghost-button">Lire</button>
+                            <button type="button" class="ghost-button">Ajouter</button>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h3>Flux communautaire</h3>
+                <ul class="community-list">
+                    <li>
+                        <span class="community-avatar">AD</span>
+                        <div>
+                            <p><strong>Ada</strong> a partagé une réflexion sur Proverbes 3.</p>
+                            <time>il y a 12 min</time>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="community-avatar">LM</span>
+                        <div>
+                            <p><strong>Lionel</strong> ouvre un cercle sur « Confiance et abandon ».</p>
+                            <time>il y a 25 min</time>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="community-avatar">SO</span>
+                        <div>
+                            <p><strong>Sofia</strong> recommande un commentaire de Matthew Henry.</p>
+                            <time>il y a 1 h</time>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
     </div>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="meditation-form">
-  <div class="container form-wrapper">
-    <form action="{{ url_for('submit_message') }}" method="post" class="message-form">
-      <label for="message">Écris ta prière ou ton intuition</label>
-      <textarea id="message" name="message" rows="8" placeholder="Laisse ton cœur s'exprimer en toute simplicité...">{{ message }}</textarea>
-      <div class="form-actions">
-        <button class="btn primary" type="submit">Saisir ce rayon</button>
-        <a class="btn tertiary" href="{{ url_for('meditation_page') }}">Effacer</a>
-      </div>
-    </form>
-  </div>
 </section>
 {% endblock %}

@@ -1,35 +1,33 @@
-# Helios
+# Helios — Front de méditation guidée
 
-Application web apaisée pour l'étude biblique, réalisée avec Flask.
+Une interface Flask minimaliste qui matérialise le concept Helios : un compagnon numérique pour la méditation biblique, alliant suggestions personnalisées, communauté et espace de prise de notes façon Notion.
 
-## Aperçu
+## Fonctionnalités
 
-- **Accueil** : parcours lumineux, verset du jour dynamique et focus programmes Helios.
-- **Méditation** : espace d'écriture directe avec invitations à la réflexion.
-- **Ressources** : sélection de livres, vidéos et podcasts utiles.
-- **Communauté** : annonces d'événements, cercles hebdomadaires et appel au partage.
+- **Landing conversational** : une invite dynamique qui change à chaque chargement et un aperçu du chatbot.
+- **Suggestions vivantes** : trois cartes de méditations harmonisées, régénérées à chaque interaction avec le bouton « Surprends-moi ».
+- **Barre latérale intelligente** : historique, favoris et recherche unifiés.
+- **Navigation par onglets** : ouvrez de nouveaux espaces de travail (méditations, recherches, communauté, etc.).
+- **Filtres bibliques interactifs** : sélectionnez versions, livres, chapitres, versets et affichez automatiquement le verset choisi.
+- **Espace de rédaction Notion-like** : éditeur riche avec commandes (gras, italique, listes, citations…) et placeholder contextuel.
 
-Palette douce mêlant bleu ciel, horizon et beige ivoire, pour une ambiance calme et lumineuse.
-
-## Prérequis
-
-- Python 3.10+
-- Environnement virtuel recommandé (`python -m venv .venv`)
-
-## Installation rapide
+## Installation
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+## Lancer le serveur
+
+```bash
 flask --app app run --debug
 ```
 
-Ensuite, ouvrez votre navigateur sur <http://127.0.0.1:5000>.
+Le site est alors accessible sur http://127.0.0.1:5000.
 
 ## Tests
-
-Un test minimal vérifie que la page d'accueil se charge.
 
 ```bash
 pytest
@@ -38,21 +36,14 @@ pytest
 ## Structure
 
 ```
-app.py
-requirements.txt
-static/
-  css/styles.css
-templates/
-  base.html
-  landing.html
-  meditation.html
-  resources.html
-  community.html
+app.py                  # Application Flask et données mock
+templates/              # Templates Jinja (base, landing, méditation)
+static/css/style.css    # Styles globaux et components
+static/js/main.js       # Logique front : tabs, filtres, éditeur, random
 ```
 
-## Pistes d'évolution
+## Prochaines pistes
 
-- Persistance des méditations (base de données ou intégration Notion).
-- Authentification pour un espace personnel.
-- Traduction multilingue et sélection de thèmes.
-- Notifications email pour les événements communautaires.
+- Intégration d'une API biblique réelle pour remplir le verset sélectionné.
+- Persistance des onglets et des notes via base de données ou stockage local.
+- Authentification et profils reliés à la communauté Helios.

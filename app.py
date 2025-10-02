@@ -1,166 +1,127 @@
-from flask import Flask, render_template, request, redirect, url_for
-
-app = Flask(__name__)
-
-
-def get_resources():
-    return {
-        "books": [
-            {
-                "title": "Bible en un an",
-                "author": "Société Biblique Française",
-                "description": "Un parcours quotidien pour relire toute l'Écriture avec un rythme doux."
-            },
-            {
-                "title": "Prier les Psaumes",
-                "author": "Timothy Keller",
-                "description": "Un guide pratique pour entrer dans la prière poétique et confiante du psautier."
-            },
-            {
-                "title": "Invitation à la lectio divina",
-                "author": "Enzo Bianchi",
-                "description": "Comprendre et vivre la lectio divina au fil des saisons de la foi."
-            }
-        ],
-        "videos": [
-            {
-                "title": "BibleProject · L'Évangile selon Jean",
-                "url": "https://bibleproject.com/explore/video/gospel-of-john/",
-                "description": "Une vision panoramique et artistique du quatrième évangile."
-            },
-            {
-                "title": "Silence et souffle",
-                "url": "https://www.youtube.com/watch?v=bjo-MGJQWZU",
-                "description": "Un tutoriel fluide pour vivre un temps de silence guidé."
-            }
-        ],
-        "podcasts": [
-            {
-                "title": "Parole du Jour",
-                "url": "https://paroledujour.com/",
-                "description": "Une méditation audio courte pour démarrer la journée tournée vers le Christ."
-            },
-            {
-                "title": "Réveil Matinal",
-                "url": "https://www.topchretien.com/podcast/",
-                "description": "Podcast francophone de prière et d'encouragement biblique."
-            }
-        ]
-    }
+from flask import Flask, render_template
+import random
 
 
-def get_community_updates():
-    return [
-        {
-            "title": "Veillée Helios",
-            "date": "dim. 5 octobre",
-            "description": "Un temps de louange acoustique et de partage de témoignages au coucher du soleil."
-        },
-        {
-            "title": "Atelier carnet biblique",
-            "date": "sam. 11 octobre",
-            "description": "Apprends à mettre en page tes notes bibliques avec couleurs et symboles méditatifs."
-        },
-        {
-            "title": "Jeûne & prière",
-            "date": "mer. 22 octobre",
-            "description": "24h pour intercéder ensemble et rester connectés via un canal dédié."
+PROMPTS = [
+    "Que voulez-vous méditer aujourd'hui ?",
+    "Sur quel passage souhaitez-vous vous arrêter ?",
+    "Quelle inspiration biblique cherchez-vous maintenant ?",
+    "Qu'aimeriez-vous explorer dans la Parole aujourd'hui ?",
+    "Quel sujet spirituel souhaitez-vous approfondir ?",
+]
+
+NAV_LINKS = [
+    {"label": "Helios", "href": "#"},
+    {"label": "Ressources", "href": "#"},
+    {"label": "Communauté", "href": "#"},
+    {"label": "Notifications", "href": "#"},
+    {"label": "Profil", "href": "#"},
+]
+
+WORKSPACE_TABS = [
+    {"label": "Méditations", "active": True},
+    {"label": "Recherches", "active": False},
+    {"label": "Communauté", "active": False},
+]
+
+FILTERS = {
+    "versions": ["Louis Segond", "Parole de Vie", "NIV", "KJV"],
+    "livres": ["Psaumes", "Proverbes", "Jean", "Romains"],
+    "chapitres": ["1", "8", "23", "91"],
+    "versets": ["1", "5", "11", "27"],
+}
+
+SIDEBAR_HISTORY = [
+    {"title": "Psaume 23", "subtitle": "Le Seigneur est mon berger"},
+    {"title": "Jean 15", "subtitle": "Demeurez en moi"},
+    {"title": "Proverbes 3", "subtitle": "Confie-toi en l'Éternel"},
+]
+
+SIDEBAR_FAVORITES = [
+    {"title": "Esaïe 43", "subtitle": "Ne crains pas"},
+    {"title": "Philippiens 4", "subtitle": "La paix de Dieu"},
+]
+
+MEDITATION_CARDS = [
+    {
+        "title": "Chemin de paix",
+        "description": "Une méditation guidée autour de Jean 14 pour accueillir la paix dans l'incertitude.",
+        "tag": "Réflexion guidée",
+    },
+    {
+        "title": "Force et douceur",
+        "description": "Explorez Philippiens 4 pour concilier persévérance et repos intérieur.",
+        "tag": "Étude thématique",
+    },
+    {
+        "title": "Louange matinale",
+        "description": "Commencez la journée avec Psaume 103 et un temps de gratitude structurée.",
+        "tag": "Rituel quotidien",
+    },
+    {
+        "title": "Confiance renouvelée",
+        "description": "Plongez dans Proverbes 3 pour revisiter vos engagements et projets.",
+        "tag": "Coaching spirituel",
+    },
+    {
+        "title": "Espérance active",
+        "description": "Un parcours méditatif sur Romains 8 pour cultiver l'espérance durablement.",
+        "tag": "Lecture approfondie",
+    },
+]
+
+CHAT_SCENES = [
+    {
+        "author": "Helios",
+        "avatar": "bot",
+        "content": "Bienvenue ! Dites-m'en plus sur votre intention du jour et je rassemblerai des ressources personnalisées.",
+    },
+    {
+        "author": "Vous",
+        "avatar": "user",
+        "content": "Je souhaite mieux comprendre comment lâcher prise et faire confiance.",
+    },
+    {
+        "author": "Helios",
+        "avatar": "bot",
+        "content": "Commençons par une méditation sur Proverbes 3:5-6 et des commentaires qui éclairent la confiance active.",
+    },
+]
+
+
+def create_app() -> Flask:
+    app = Flask(__name__)
+
+    def build_shared_context(view: str):
+        prompt = random.choice(PROMPTS)
+        cards = random.sample(MEDITATION_CARDS, k=3)
+        return {
+            "prompt": prompt,
+            "nav_links": NAV_LINKS,
+            "workspace_tabs": WORKSPACE_TABS,
+            "filters": FILTERS,
+            "history": SIDEBAR_HISTORY,
+            "favorites": SIDEBAR_FAVORITES,
+            "cards": cards,
+            "card_pool": MEDITATION_CARDS,
+            "chat_scenes": CHAT_SCENES,
+            "view": view,
+            "prompts": PROMPTS,
         }
-    ]
 
+    @app.route("/")
+    def index():
+        context = build_shared_context(view="landing")
+        return render_template("index.html", **context)
 
-@app.route("/")
-def landing_page():
-    verse = {
-        "text": "Ta parole est une lampe à mes pieds, une lumière sur mon sentier.",
-        "reference": "Psaume 119:105",
-    }
-    pathways = [
-        {
-            "title": "Respirer",
-            "description": "Deux minutes de silence et un verset ancré pour poser ton cœur avant d'étudier.",
-            "cta": "Commencer",
-            "url": url_for("meditation_page"),
-        },
-        {
-            "title": "Explorer",
-            "description": "Des guides, livres et vidéos sélectionnés par l'équipe pastorale Helios.",
-            "cta": "Découvrir",
-            "url": url_for("resources_page"),
-        },
-        {
-            "title": "Rayonner",
-            "description": "Une communauté qui prie, sert et se réjouit ensemble dans la Parole vivante.",
-            "cta": "Rejoindre",
-            "url": url_for("community_page"),
-        },
-    ]
-    highlights = [
-        {
-            "eyebrow": "Programme de l'aube",
-            "title": "7 jours pour redécouvrir les Évangiles",
-            "description": "Recevez chaque matin une méditation audio, un plan de lecture et un geste pratique.",
-        },
-        {
-            "eyebrow": "Helios Studio",
-            "title": "Cartes versets à imprimer",
-            "description": "Une collection douce aux tons ivoire pour mémoriser ensemble la Parole.",
-        },
-    ]
+    @app.route("/meditation")
+    def meditation():
+        context = build_shared_context(view="meditation")
+        return render_template("meditation.html", **context)
 
-    return render_template(
-        "landing.html",
-        verse=verse,
-        pathways=pathways,
-        highlights=highlights,
-    )
+    return app
 
-@app.route("/meditation", methods=["GET", "POST"])
-def meditation_page():
-    message = ""
-    prompts = [
-        "Quel mot ou expression de la Parole attire aujourd'hui ta lumière ?",
-        "Qu'est-ce que l'Esprit souligne pour ta saison actuelle ?",
-        "Quel pas concret peux-tu poser avant le prochain coucher de soleil ?"
-    ]
-
-    if request.method == "POST":
-        message = request.form.get("message", "")
-
-    return render_template("meditation.html", prompts=prompts, message=message)
-
-@app.route("/resources")
-def resources_page():
-    resources = get_resources()
-    return render_template("resources.html", resources=resources)
-
-@app.route("/community")
-def community_page():
-    updates = get_community_updates()
-    circles = [
-        {
-            "name": "Cercle Aube",
-            "focus": "Lectio divina en petit groupe, mardi 7h en ligne.",
-        },
-        {
-            "name": "Cercle Horizon",
-            "focus": "Étude thématique des prophètes, jeudi 20h en présentiel.",
-        },
-        {
-            "name": "Cercle Sel",
-            "focus": "Service solidaire et prières pour la ville, samedi 10h.",
-        },
-    ]
-    return render_template("community.html", updates=updates, circles=circles)
-
-@app.route("/submit-message", methods=["POST"])
-def submit_message():
-    message = request.form.get("message", "")
-    if not message.strip():
-        return redirect(url_for("meditation_page"))
-
-    # For now we simply redirect; in a real app we might persist the message.
-    return redirect(url_for("meditation_page"))
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    application = create_app()
+    application.run(debug=True)
